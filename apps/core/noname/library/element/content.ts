@@ -9850,7 +9850,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 								throws.addArray(event.lose_map.noowner);
 							}
 						}
-						if (throws.length) {
+						if (throws.length && owner && typeof owner.$throw == "function") {
 							event.lose_map[id] = throws;
 							owner.$throw(throws);
 						}
@@ -11058,7 +11058,7 @@ export const Content: Record<string, ContentFuncByAll | ContentFuncsByAll> = {
 							throws.addArray(event.lose_map.noowner);
 						}
 					}
-					if (throws.length) {
+					if (throws.length && owner && typeof owner.$throw == "function") {
 						owner.$throw(throws);
 					}
 				}

@@ -65,6 +65,8 @@ window.noname_package = {
 		tafang: "塔防",
 		stone: "炉石",
 		brawl: "乱斗",
+		hexrogue: "海克斯试炼",
+		tavern: "酒馆战棋",
 	},
 	submode: {
 		identity: {

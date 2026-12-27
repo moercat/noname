@@ -9033,6 +9033,10 @@ ${e instanceof Error ? e.stack : String(e)}`);
 		_status.prepareArena = true;
 		game.showHistory(false);
 		ui.create.players(num);
+		game.playerMap = {};
+		for (const player of game.players) {
+			game.playerMap[player.dataset.position] = player;
+		}
 		ui.create.me();
 		ui.create.cardsAsync();
 		game.finishCards();
@@ -9069,6 +9073,7 @@ ${e instanceof Error ? e.stack : String(e)}`);
 		ui.playerids.remove();
 		game.players.length = 0;
 		game.dead.length = 0;
+		game.playerMap = {};
 		game.me = null;
 	}
 	clearConnect() {
