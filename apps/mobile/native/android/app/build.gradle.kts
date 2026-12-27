@@ -34,8 +34,8 @@ android {
         applicationId = "com.libnoname.noname"
         minSdk = rootProject.extra["minSdkVersion"] as Int
         targetSdk = rootProject.extra["targetSdkVersion"] as Int
-        versionCode = 1
-        versionName = "1.0"
+        versionCode = 1110801
+        versionName = "1.11.8-hexrogue-tavern.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
