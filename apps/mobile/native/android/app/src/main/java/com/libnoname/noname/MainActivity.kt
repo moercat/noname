@@ -59,6 +59,7 @@ class MainActivity : BridgeActivity() {
             )
         }
 
-        webView.loadUrl("https://localhost/index.html")
+        // BridgeActivity already navigates to the bundled root. A second navigation can
+        // run preload twice and open duplicate SAF permission pickers on first launch.
     }
 }

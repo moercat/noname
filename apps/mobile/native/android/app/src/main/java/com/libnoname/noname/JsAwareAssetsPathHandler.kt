@@ -16,7 +16,7 @@ class JsAwarePathHandler(
 
     override fun handle(path: String): WebResourceResponse? {
         return try {
-            val normalized = store.normalize(path)
+            val normalized = store.normalize(path).ifEmpty { "index.html" }
             val safFile = store.findSaf(normalized, pnpmCompat = true)
 
             if (safFile != null && safFile.isFile) {
