@@ -12,6 +12,7 @@ const mode = {
 			ui.auto.hide();
 			ui.arena.classList.add("hexrogue");
 			game.prepareArena(2);
+			lib.init.onfree();
 
 			const candidates = Object.keys(lib.character).filter(name => {
 				const info = lib.character[name];
