@@ -2,6 +2,7 @@ import { copyFileSync, existsSync, mkdirSync, readdirSync, renameSync, rmSync, s
 import { resolve } from "path";
 import { spawnSync } from "child_process";
 import { build } from "vite";
+import { prepareResourcePacks, resourceWebDir } from "./prepare-resource-packs";
 
 const root = resolve(import.meta.dirname, "..");
 const workspaceRoot = resolve(root, "../..");
@@ -62,6 +63,7 @@ function capSync() {
 	const result = spawnSync(process.execPath, [cliEntry, "sync", ...(platform ? [platform] : [])], {
 		cwd: root,
 		stdio: "inherit",
+		env: { ...process.env, NONAME_WEB_DIR: platform === "android" && process.env.NONAME_FULL_ASSETS !== "1" ? resourceWebDir : undefined },
 	});
 
 	if (result.status !== 0) {
@@ -83,5 +85,6 @@ function patchAndroidAssets() {
 }
 
 await buildPreload();
+if (platform === "android" && process.env.NONAME_FULL_ASSETS !== "1") await prepareResourcePacks(distDir);
 capSync();
 if (platform !== "ios") patchAndroidAssets();

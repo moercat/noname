@@ -2,6 +2,8 @@
 
 Android/iOS client for Noname, built with Capacitor.
 
+Android now supports selectable original resource packs. See [资源包构建、下载源与验证](../../docs/resource-packs.md). The default Android build includes the offline base content; use `NONAME_FULL_ASSETS=1` to retain the full offline distribution. iOS still uses the full distribution.
+
 ## Build Flow
 
 The project serves the built web app from `../../dist`.

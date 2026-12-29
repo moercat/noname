@@ -91,11 +91,15 @@ class SafOverlayStore(private val context: Context) {
         return try {
             context.assets.open(assetPath(path, basePath))
         } catch (_: IOException) {
-            null
+            if (basePath == ASSET_BASE_PATH) ContentPacks.get(context).open(normalize(path)) else null
         }
     }
 
     fun assetType(path: String, basePath: String? = ASSET_BASE_PATH): EntryType {
+        if (basePath == ASSET_BASE_PATH) {
+            val type = ContentPacks.get(context).type(normalize(path))
+            if (type != EntryType.NONE) return type
+        }
         val assetPath = assetPath(path, basePath)
 
         try {
@@ -120,7 +124,7 @@ class SafOverlayStore(private val context: Context) {
             emptyList()
         }
 
-        return entries.mapNotNull { name ->
+        val bundled = entries.mapNotNull { name ->
             val child = if (path.trim('/').isEmpty()) name else "${path.trimEnd('/')}/$name"
             when (assetType(child, basePath)) {
                 EntryType.FILE -> AssetEntry(name, false)
@@ -128,6 +132,8 @@ class SafOverlayStore(private val context: Context) {
                 EntryType.NONE -> null
             }
         }
+        val downloaded = if (basePath == ASSET_BASE_PATH) ContentPacks.get(context).list(normalize(path)) else emptyList()
+        return (bundled + downloaded).distinctBy { it.name }
     }
 }
 

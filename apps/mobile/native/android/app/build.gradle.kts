@@ -34,8 +34,9 @@ android {
         applicationId = "com.libnoname.noname"
         minSdk = rootProject.extra["minSdkVersion"] as Int
         targetSdk = rootProject.extra["targetSdkVersion"] as Int
-        versionCode = 1110801
-        versionName = "1.11.8-hexrogue-tavern.1"
+        versionCode = 1110802
+        versionName = "1.11.8-hexrogue-tavern.2"
+        buildConfigField("boolean", "BUNDLED_DEBUG", providers.gradleProperty("bundledDebug").getOrElse("false"))
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

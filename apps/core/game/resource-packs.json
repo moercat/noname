@@ -1,0 +1,19 @@
+{
+	"releaseBaseUrl": "https://github.com/moercat/noname/releases/download/",
+	"bundledModes": ["identity", "hexrogue", "tavern"],
+	"bundledCharacters": ["standard", "shenhua"],
+	"bundledPortraits": ["dianwei", "weiyan", "taishici", "zhurong"],
+	"modeDependencies": {
+		"guozhan": ["character-standard"],
+		"versus": ["character-standard"],
+		"boss": ["character-standard"],
+		"doudizhu": ["character-standard"],
+		"single": ["character-standard"],
+		"chess": ["character-standard"],
+		"tafang": ["mode-chess"],
+		"stone": ["character-standard"],
+		"brawl": ["character-standard"],
+		"hexrogue": ["character-standard"],
+		"tavern": ["character-standard"]
+	}
+}

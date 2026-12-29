@@ -4,14 +4,16 @@ import { Capacitor, SystemBars } from "@capacitor/core";
 import { sanitizeExportName, type MinimalFileSystem } from "./platform/general";
 import { initializeAndroid, attachAndroidFileSystem } from "./platform/android";
 import { initializeIos, attachIosFileSystem } from "./platform/ios";
+import { initializeContentPacks } from "./content-packs";
 
-export default async function preload({ lib, game }) {
+export default async function preload({ lib, game, ui }) {
 	lib.path = (await import("path-browserify-esm")).default;
 
 	await hideSystemBars();
 	App.addListener("resume", hideSystemBars).catch(() => {});
 
 	const platform = Capacitor.getPlatform();
+	if (platform === "android") await initializeContentPacks(lib, game, ui);
 	const { fs } = await resolveFileSystem(platform);
 	const rootCheck = await fs.statEntry({ entryName: "noname.js" });
 	if (rootCheck.type !== "file") {
@@ -77,7 +79,7 @@ function attachFileSystemAPI(game: any, platform: string) {
 		case "android":
 			attachAndroidFileSystem(game);
 			break;
-		
+
 		case "ios":
 			attachIosFileSystem(game);
 			break;

@@ -15,10 +15,11 @@ class MainActivity : BridgeActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         registerPlugin(SafFsPlugin::class.java)
+        registerPlugin(ContentPacksPlugin::class.java)
         super.onCreate(savedInstanceState)
 
         val webView = bridge.webView
-        if (BuildConfig.DEBUG) {
+        if (BuildConfig.DEBUG && !BuildConfig.BUNDLED_DEBUG) {
             webView.loadUrl("http://10.0.2.2:8080")
             return
         }

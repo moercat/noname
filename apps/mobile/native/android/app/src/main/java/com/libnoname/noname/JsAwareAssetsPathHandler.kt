@@ -5,6 +5,7 @@ import android.util.Log
 import android.webkit.MimeTypeMap
 import android.webkit.WebResourceResponse
 import androidx.webkit.WebViewAssetLoader
+import java.io.ByteArrayInputStream
 
 
 class JsAwarePathHandler(
@@ -26,7 +27,8 @@ class JsAwarePathHandler(
             }
 
             val assetPath = store.assetPath(normalized, basePath)
-            val stream = context.assets.open(assetPath)
+            val stream = store.openAsset(normalized, basePath)
+                ?: return WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", mapOf("Cache-Control" to "no-store"), ByteArrayInputStream(ByteArray(0)))
             val mime = guessMime(assetPath)
             WebResourceResponse(mime, "UTF-8", stream)
 

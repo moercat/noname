@@ -1,5 +1,6 @@
 *.map
 .DS_Store
+/build/
 .sourcemaps
 
 # ---------- iOS (Capacitor) ----------
